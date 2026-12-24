@@ -3,20 +3,37 @@ import { sharedIdentity } from "./shared-identity";
 export const site = {
   ...sharedIdentity,
   role: "Independent AI systems engineer",
+  title: "AI Systems Engineer | Rust, WASM, WebGPU",
   region: "United States",
   url: "https://donaldfilimon.github.io/",
   domain: "https://donaldfilimon.com",
   x: "https://x.com/underswitch",
   orgDonaldCompany: "https://github.com/donald-company",
   orgXfoss: "https://github.com/XFOSS",
+  quesar: "https://quesar.cloud",
   description:
-    "Independent engineering for inspectable AI systems, developer frameworks, native applications, and evidence-gated products.",
+    "Donald Filimon is an independent AI systems engineer in Florida building local-first AI runtimes, provenance-aware memory, and native interfaces in Rust.",
   lede: "I turn technically difficult ideas into systems people can inspect, operate, and trust. That means architecture and implementation together, with provenance attached and claims bounded by evidence.",
   stack: ["Rust", "Swift", "TypeScript", "Python", "LLVM / MLIR"],
+  specialties: [
+    "Rust",
+    "Swift",
+    "TypeScript",
+    "Python",
+    "LLVM / MLIR",
+    "WebGPU",
+    "WASM",
+    "Local-first",
+    "Provenance",
+    "On-device",
+  ],
+  contactPrompt:
+    "Tell me what you are building, what has to be true for it to ship, and where it is stuck.",
 } as const;
 
 export const nav = [
   { href: "/#work", label: "Work" },
+  { href: "/#index", label: "Index" },
   { href: "/#services", label: "Services" },
   { href: "/#practice", label: "Practice" },
   { href: "/#contact", label: "Contact" },
@@ -43,7 +60,7 @@ export const projects: Project[] = [
     kind: "runtime",
     stack: "Rust nightly",
     summary:
-      "Rust-native runtime for local AI orchestration, model access, scheduling, MCP tools, memory, plugins, and claim-honest capability reporting.",
+      "Rust runtime for local AI orchestration: model access, scheduling, tools, memory, and plugins.",
     href: "https://github.com/donaldfilimon/abi",
     docs: "https://donaldfilimon.github.io/abi/",
     public: true,
@@ -55,7 +72,7 @@ export const projects: Project[] = [
     kind: "runtime",
     stack: "Rust",
     summary:
-      "Provenance-aware episodic substrate beneath ABI, combining durable storage, causal structure, retrieval, and evidence-oriented contracts.",
+      "Provenance-aware episodic storage and retrieval, the memory layer beneath ABI.",
     href: "https://github.com/donaldfilimon/wdbx",
     public: true,
     featured: true,
@@ -64,9 +81,9 @@ export const projects: Project[] = [
     id: "abbey",
     name: "Abbey",
     kind: "runtime",
-    stack: "Rust CLI / TUI",
+    stack: "Rust · CLI / TUI",
     summary:
-      "Operator-controlled CLI and TUI for coordinated personas, skills, plugins, local memory, parallel work, and external agent backends.",
+      "Operator-controlled CLI and TUI for coordinating personas, skills, plugins, and agent backends.",
     href: "https://github.com/donaldfilimon/abbey",
     public: true,
     featured: true,
@@ -77,7 +94,7 @@ export const projects: Project[] = [
     kind: "native",
     stack: "Swift",
     summary:
-      "Modular declarative UI framework with one retained render tree across terminal, Apple, WebAssembly, C/Android, MLIR, and Embedded Swift hosts.",
+      "Declarative UI framework that drives one render tree across many platforms.",
     href: "https://github.com/donaldfilimon/gama",
     docs: "https://donaldfilimon.github.io/gama/",
     public: true,
@@ -99,7 +116,7 @@ export const projects: Project[] = [
     kind: "native",
     stack: "SwiftUI · TextKit 2",
     summary:
-      "Native macOS code editor with window-scoped workspaces, source-authoritative documents, and metadata kept separate from file contents. Private repository.",
+      "Native macOS code editor built around window-scoped workspaces. Private repository.",
     public: false,
     featured: true,
   },
@@ -109,7 +126,7 @@ export const projects: Project[] = [
     kind: "native",
     stack: "visionOS · RealityKit",
     summary:
-      "Mixed-immersive AURORA-6 manufacturing facility built with RealityKit and a reproducible in-repository Swift package. Private repository.",
+      "Mixed-immersive visualization of a manufacturing facility, AURORA-6. Private repository.",
     public: false,
     featured: true,
   },
@@ -140,7 +157,7 @@ export const projects: Project[] = [
     kind: "lab",
     stack: "Bun · FastAPI · Cantera",
     summary:
-      "Evidence-gated hydrogen-combustion environment that keeps proposed cycles, scientific-model limits, and validated test runs visibly separate.",
+      "Evidence-gated hydrogen-combustion environment that keeps proposals, model limits, and validated runs apart.",
     href: "https://github.com/donaldfilimon/HydroCycle",
     docs: "https://donaldfilimon.github.io/HydroCycle/",
     public: true,
@@ -152,7 +169,7 @@ export const projects: Project[] = [
     kind: "lab",
     stack: "Bun · WebGPU",
     summary:
-      "Closed-loop adaptive solver laboratory with WebGPU simulation, reproducible scenarios, and explicit boundaries between observation and validation.",
+      "Closed-loop adaptive solver lab with WebGPU simulation and reproducible scenarios.",
     href: "https://github.com/donaldfilimon/cell-state-adaptive-bun-validated",
     public: true,
     featured: true,
@@ -186,7 +203,7 @@ export const services = [
     number: "01",
     title: "AI Systems Architecture",
     summary:
-      "Shape model, memory, tool, governance, and evaluation layers into one inspectable system with explicit authority boundaries.",
+      "Map the system before it is built: what runs where, what each tool may do, and what counts as evidence.",
     outputs: [
       "System and capability map",
       "Runtime and tool contracts",
@@ -199,7 +216,7 @@ export const services = [
     number: "02",
     title: "Applied Product Engineering",
     summary:
-      "Move a technically unusual idea into a coherent product across web, Apple platforms, compilers, scientific services, and local workflows.",
+      "A working slice of the product, built to be handed off and run, with the architecture to grow past it.",
     outputs: [
       "Working product slice",
       "Cross-platform architecture",
@@ -212,7 +229,7 @@ export const services = [
     number: "03",
     title: "Evidence-Led Hardening",
     summary:
-      "Turn an ambitious prototype into a system whose tests, artifacts, hosted state, and live behavior support the claims made about it.",
+      "List what the system claims, test whether each claim holds, and leave a record that shows it.",
     outputs: [
       "Claims and risk inventory",
       "Reproducible validation gates",
@@ -232,15 +249,15 @@ export const credibility = [
 export const practice = [
   {
     title: "Systems",
-    body: "Architecture and implementation stay in the same loop. Ownership is explicit, interfaces are inspectable, and tests support the claims made about the system.",
+    body: "Architecture and implementation stay in one loop. Ownership is explicit, and tests back every claim.",
   },
   {
     title: "Memory",
-    body: "Retrieval should preserve where a record came from, what followed, and why it is trusted. A generated guess does not become a stored fact by repetition.",
+    body: "Retrieval keeps a record’s origin, what followed it, and why it is trusted.",
   },
   {
     title: "Native",
-    body: "Interfaces should belong to their platform, from terminal workflows to SwiftUI and RealityKit. Local execution protects private work; network services remain explicit dependencies.",
+    body: "Interfaces fit their platform. Local execution keeps private work private.",
   },
 ] as const;
 
@@ -251,4 +268,5 @@ export const links = [
   { href: site.x, label: "x.com/underswitch" },
   { href: site.orgDonaldCompany, label: "github.com/donald-company" },
   { href: site.orgXfoss, label: "github.com/XFOSS" },
+  { href: site.quesar, label: "quesar.cloud" },
 ] as const;

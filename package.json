@@ -13,7 +13,9 @@
     "check": "bun run typecheck && bun run lint && bun run sync:projects:check && bun run build && bun test && bun scripts/check-docs.ts"
   },
   "dependencies": {
+    "@ai-sdk/react": "^4.0.216",
     "@tensorflow/tfjs": "^4.22.0",
+    "ai": "^7.1.20",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.47.0",

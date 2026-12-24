@@ -1,112 +1,135 @@
+import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import {
-  Atkinson_Hyperlegible,
-  Bricolage_Grotesque,
-  IBM_Plex_Mono,
-} from "next/font/google";
+import { JetBrains_Mono, Manrope, Sora } from "next/font/google";
 
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { site } from "@/content/site";
+import { buildStructuredData } from "@/lib/structured-data";
 
 import "./globals.css";
 
-const sans = Atkinson_Hyperlegible({
-  variable: "--font-atkinson",
+const sans = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
-  variable: "--font-plex",
+const mono = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  display: "swap",
 });
 
-const display = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const display = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
+  display: "swap",
 });
+
+const socialTitle = `${site.name} — ${site.title}`;
+const socialDescription = site.description;
+const socialImage = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Donald Filimon, independent AI systems engineer — local-first runtimes, provenance-aware memory, and native interfaces.",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} — ${site.role}`,
+  title: {
+    default: socialTitle,
+    template: `%s · ${site.name}`,
+  },
   description: site.description,
+  applicationName: site.name,
   authors: [{ name: site.fullName, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  keywords: [
+    "Donald Filimon",
+    "AI systems engineer",
+    "Rust",
+    "Swift",
+    "TypeScript",
+    "WebGPU",
+    "WebAssembly",
+    "LLVM",
+    "MLIR",
+    "local-first AI",
+    "provenance-aware memory",
+    "agent orchestration",
+    "on-device inference",
+    "native macOS",
+  ],
   alternates: { canonical: site.url },
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
-    title: site.name,
-    description: site.description,
-    url: site.url,
+    type: "profile",
     siteName: site.name,
-    type: "website",
+    title: socialTitle,
+    description: socialDescription,
+    url: site.url,
     locale: "en_US",
+    firstName: "Donald",
+    lastName: "Filimon",
+    username: "underswitch",
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: site.name,
-    description: site.description,
+    site: "@underswitch",
     creator: "@underswitch",
+    title: socialTitle,
+    description: socialDescription,
+    images: [socialImage],
   },
-  icons: { icon: "/favicon.svg" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  category: "technology",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#050505",
+  colorScheme: "dark",
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.fullName,
-  alternateName: site.name,
-  url: site.url,
-  email: site.email,
-  jobTitle: site.role,
-  worksFor: {
-    "@type": "Organization",
-    name: site.company,
-    url: site.orgDonaldCompany,
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Land O’ Lakes",
-    addressRegion: "FL",
-    addressCountry: "US",
-  },
-  sameAs: [
-    site.github,
-    site.linkedIn,
-    site.x,
-    site.domain,
-    site.orgDonaldCompany,
-    site.orgXfoss,
-  ],
-};
+const structuredData = buildStructuredData();
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
       className={`dark ${sans.variable} ${mono.variable} ${display.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+      <body className="site-body">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <a
-          href="#main"
-          className="bg-background sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:px-3 focus:py-2"
-        >
-          Skip to content
-        </a>
+        <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader />
-        <main id="main" className="flex flex-1 flex-col">
-          {children}
-        </main>
+        <main id="main" className="site-main">{children}</main>
         <SiteFooter />
       </body>
     </html>
